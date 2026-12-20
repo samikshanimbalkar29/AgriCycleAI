@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Portal | AgriCycle AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🌱 AgriCycle AI</div>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Farmer Portal</h1>
+            <p>Turn your agricultural waste into valuable resources.</p>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>List Your Agricultural Waste</h2>
+        <p>Enter your crop residue details below.</p>
+
+        <form action="/submit-waste" method="POST" class="waste-form">
+
+            <label>Farmer Name</label>
+            <input type="text" name="farmer_name" placeholder="Enter your name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="phone" placeholder="Enter mobile number" required>
+
+            <label>Waste Type</label>
+            <select name="waste_type" required>
+                <option value="">Select waste type</option>
+                <option>Sugarcane Bagasse</option>
+                <option>Cotton Stalk</option>
+                <option>Rice Husk</option>
+                <option>Wheat Straw</option>
+                <option>Soybean Residue</option>
+                <option>Groundnut Shells</option>
+                <option>Other</option>
+            </select>
+
+            <label>Quantity (in kg)</label>
+            <input type="number" name="quantity" min="1" placeholder="Enter quantity in kg" required>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Village, District" required>
+
+            <label>Availability</label>
+            <select name="availability" required>
+                <option value="">Select availability</option>
+                <option>Available Now</option>
+                <option>Available Within 7 Days</option>
+                <option>Available Within 30 Days</option>
+            </select>
+
+            <button type="submit" class="btn">Submit Waste Details</button>
+
+        </form>
+    </section>
+
+</body>
+</html>

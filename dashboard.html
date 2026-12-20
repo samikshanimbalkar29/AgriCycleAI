@@ -1,0 +1,149 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCycle AI - Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 AgriCycle AI</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/farmer">Farmer</a>
+        <a href="/industry">Industry</a>
+        <a href="/recommendations">Recommendations</a>
+        <a href="/matching">Matching</a>
+    </div>
+</nav>
+
+<header class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p>Monitor agricultural waste collection and industry requirements.</p>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-stats">
+
+        <div class="dashboard-card">
+            <h3>Farmer Listings</h3>
+            <p>{{ total_listings }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Industry Requirements</h3>
+            <p>{{ total_demands }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Waste Listed</h3>
+            <p>{{ "%.2f"|format(total_waste) }} kg</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Potential Matches</h3>
+            <p>{{ total_matches }}</p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Waste Category Overview</h2>
+
+        {% if waste_categories %}
+            {% set max_quantity = waste_categories[0]["total_quantity"] %}
+
+            {% for category in waste_categories %}
+                <div class="category-row">
+                    <div class="category-info">
+                        <strong>{{ category["waste_type"] }}</strong>
+                        <span>{{ "%.2f"|format(category["total_quantity"]) }} kg</span>
+                    </div>
+
+                    <div class="progress-background">
+                        <div class="progress-fill"
+                             style="width: {{ (category['total_quantity'] / max_quantity * 100) if max_quantity else 0 }}%">
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No waste listings available yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Recent Farmer Listings</h2>
+
+        {% if recent_farmers %}
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <tr>
+                    <th>Farmer</th>
+                    <th>Waste Type</th>
+                    <th>Quantity</th>
+                    <th>Location</th>
+                </tr>
+
+                {% for farmer in recent_farmers %}
+                <tr>
+                    <td>{{ farmer["farmer_name"] }}</td>
+                    <td>{{ farmer["waste_type"] }}</td>
+                    <td>{{ farmer["quantity"] }} kg</td>
+                    <td>{{ farmer["location"] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% else %}
+            <p>No farmer listings submitted yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Recent Industry Requirements</h2>
+
+        {% if recent_industries %}
+        <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+                <tr>
+                    <th>Industry</th>
+                    <th>Waste Type</th>
+                    <th>Required Quantity</th>
+                    <th>Location</th>
+                </tr>
+
+                {% for industry in recent_industries %}
+                <tr>
+                    <td>{{ industry["industry_name"] }}</td>
+                    <td>{{ industry["waste_type"] }}</td>
+                    <td>{{ industry["required_quantity"] }} kg</td>
+                    <td>{{ industry["location"] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% else %}
+            <p>No industry requirements submitted yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="dashboard-actions">
+        <a href="/farmer" class="dashboard-button">Add Farmer Listing</a>
+        <a href="/industry" class="dashboard-button">Add Industry Requirement</a>
+        <a href="/matching" class="dashboard-button">View Matches</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 AgriCycle AI | Building a Sustainable Future</p>
+</footer>
+
+</body>
+</html>
+```

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendations | AgriCycle AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌱 AgriCycle AI</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/farmer">Farmer Portal</a>
+        <a href="/industry">Industry Portal</a>
+        <a href="/matching">Smart Matching</a>
+    </nav>
+</header>
+
+<section class="portal-header">
+    <span>🤖 AI-ASSISTED RECOMMENDATIONS</span>
+    <h1>Discover New Uses for Agricultural Waste</h1>
+    <p>Explore possible ways to turn crop residues into useful resources.</p>
+</section>
+
+<section class="portal-container">
+    <h2>Waste Utilization Suggestions</h2>
+
+    {% if results %}
+        <div class="result-grid">
+            {% for item in results %}
+                <div class="result-card">
+                    <h3>{{ item.listing.waste_type }}</h3>
+
+                    <p><strong>Farmer:</strong> {{ item.listing.farmer_name }}</p>
+                    <p><strong>Quantity:</strong> {{ item.listing.quantity }} kg</p>
+                    <p><strong>Location:</strong> {{ item.listing.location }}</p>
+
+                    <h4>Suggested Reuse Opportunities</h4>
+                    <ul>
+                        {% for suggestion in item.suggestions %}
+                            <li>{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No farmer listings yet</h3>
+            <p>Submit agricultural waste through the Farmer Portal to see recommendations.</p>
+            <a href="/farmer" class="btn">Open Farmer Portal</a>
+        </div>
+    {% endif %}
+</section>
+
+<footer>
+    <h2>🌱 AgriCycle AI</h2>
+    <p>Turning agricultural waste into valuable resources.</p>
+</footer>
+
+</body>
+</html>

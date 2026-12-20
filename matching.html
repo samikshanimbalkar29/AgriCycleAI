@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Matching | AgriCycle AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌱 AgriCycle AI</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/farmer">Farmer Portal</a>
+        <a href="/industry">Industry Portal</a>
+        <a href="/recommendations">AI Recommendations</a>
+    </nav>
+</header>
+
+<section class="portal-header">
+    <span>🔗 SMART MATCHING SYSTEM</span>
+    <h1>Farmer–Industry Matches</h1>
+    <p>Find potential connections based on material type, quantity and location.</p>
+</section>
+
+<section class="portal-container">
+    <h2>Matching Results</h2>
+
+    {% if matches %}
+        <div class="result-grid">
+            {% for match in matches %}
+                <div class="result-card">
+                    <span class="match-score">{{ match.score }}% match score</span>
+
+                    <h3>{{ match.farmer.waste_type }}</h3>
+
+                    <p><strong>Farmer:</strong> {{ match.farmer.farmer_name }}</p>
+                    <p><strong>Farmer Location:</strong> {{ match.farmer.location }}</p>
+                    <p><strong>Available Quantity:</strong> {{ match.farmer.quantity }} kg</p>
+
+                    <hr>
+
+                    <p><strong>Industry:</strong> {{ match.industry.industry_name }}</p>
+                    <p><strong>Industry Location:</strong> {{ match.industry.location }}</p>
+                    <p><strong>Required Quantity:</strong> {{ match.industry.required_quantity }} kg</p>
+                    <p><strong>Intended Use:</strong> {{ match.industry.intended_use }}</p>
+
+                    {% if match.same_location %}
+                        <p class="match-note">Same location — potentially easier logistics.</p>
+                    {% else %}
+                        <p class="match-note">Different locations — transport needs to be considered.</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No matches found yet</h3>
+            <p>
+                A match requires the same waste type and enough available
+                quantity to meet an industry's requirement.
+            </p>
+            <p>First submit a farmer listing and an industry requirement.</p>
+            <a href="/farmer" class="btn">Farmer Portal</a>
+            <a href="/industry" class="btn">Industry Portal</a>
+        </div>
+    {% endif %}
+</section>
+
+<footer>
+    <h2>🌱 AgriCycle AI</h2>
+    <p>Connecting waste with opportunity.</p>
+</footer>
+
+</body>
+</html>

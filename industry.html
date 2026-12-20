@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry Portal | AgriCycle AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌱 AgriCycle AI</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/farmer">Farmer Portal</a>
+        <a href="/matching">Smart Matching</a>
+    </nav>
+</header>
+
+<section class="portal-header">
+    <span>🏭 INDUSTRY PORTAL</span>
+    <h1>Find Agricultural Resources</h1>
+    <p>Tell us what agricultural waste your industry needs.</p>
+</section>
+
+<section class="portal-container">
+    <h2>Submit Your Material Requirement</h2>
+    <p>Enter the type and quantity of agricultural residue you need.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="notice {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/submit-demand" method="POST" class="waste-form">
+
+        <label>Industry Name</label>
+        <input type="text" name="industry_name" required
+               placeholder="Enter company or industry name">
+
+        <label>Contact Details</label>
+        <input type="text" name="contact" required
+               placeholder="Phone number or email">
+
+        <label>Required Waste Type</label>
+        <select name="waste_type" required>
+            <option value="">Select material</option>
+            <option>Sugarcane Bagasse</option>
+            <option>Cotton Stalk</option>
+            <option>Rice Husk</option>
+            <option>Wheat Straw</option>
+            <option>Soybean Residue</option>
+            <option>Groundnut Shells</option>
+            <option>Other</option>
+        </select>
+
+        <label>Required Quantity (kg)</label>
+        <input type="number" name="required_quantity"
+               min="1" step="0.01" required
+               placeholder="Enter required quantity">
+
+        <label>Industry Location</label>
+        <input type="text" name="location" required
+               placeholder="Village, city or district">
+
+        <label>Intended Use</label>
+        <select name="intended_use" required>
+            <option value="">Select intended use</option>
+            <option>Biomass Energy</option>
+            <option>Paper Production</option>
+            <option>Animal Feed</option>
+            <option>Compost and Fertilizer</option>
+            <option>Construction Materials</option>
+            <option>Other</option>
+        </select>
+
+        <button type="submit" class="btn">Submit Requirement</button>
+    </form>
+</section>
+
+<footer>
+    <h2>🌱 AgriCycle AI</h2>
+    <p>Connecting agriculture with sustainable industries.</p>
+</footer>
+
+</body>
+</html>
