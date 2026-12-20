@@ -1,0 +1,390 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriCycle AI | Turn Waste Into Value</title>
+
+    <meta name="description" content="AgriCycle AI connects farmers and industries to transform agricultural waste into valuable resources.">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="logo">🌱 AgriCycle AI</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#impact">Our Impact</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+
+        <a href="#features" class="nav-button">Get Started →</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                ♻ SMART AGRICULTURAL WASTE MANAGEMENT
+            </span>
+
+            <h1>
+                Turn Agricultural Waste
+                <span>Into Valuable Resources.</span>
+            </h1>
+
+            <p>
+                Connecting farmers with industries to transform
+                agricultural waste into useful products and build
+                a cleaner, greener and more sustainable future.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#features" class="primary-btn">
+                    Explore Platform →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+                alt="Green agricultural field">
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS / IMPACT -->
+    <section class="stats" id="impact">
+
+        <div class="stat-card">
+            <h2>🌾</h2>
+            <h3>Farmers</h3>
+            <p>Connecting agricultural communities</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>♻️</h2>
+            <h3>Waste Reuse</h3>
+            <p>Turning waste into useful resources</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>🏭</h2>
+            <h3>Industries</h3>
+            <p>Building sustainable connections</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>🌍</h2>
+            <h3>Green Future</h3>
+            <p>Supporting a circular economy</p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <div class="section-heading">
+
+            <span>ABOUT OUR PROJECT</span>
+
+            <h2>
+                Waste Is Not The End.
+                It's A New Beginning.
+            </h2>
+
+        </div>
+
+        <p>
+            AgriCycle AI is an intelligent software platform designed
+            to reduce agricultural waste by connecting farmers with
+            industries that can reuse crop residues. Our platform
+            recommends potential reuse opportunities and helps match
+            available agricultural waste with industry requirements.
+
+            We aim to promote a circular economy by reducing agricultural
+            waste disposal and creating opportunities for resource reuse.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+
+            <span>WHAT WE OFFER</span>
+
+            <h2>
+                Smart Solutions For Sustainable Agriculture
+            </h2>
+
+            <p>
+                One platform. Multiple opportunities. A greener future.
+            </p>
+
+        </div>
+
+
+        <div class="feature-container">
+
+            <!-- FARMER PORTAL -->
+            <div class="feature-card">
+
+                <div class="feature-icon">🌾</div>
+
+                <h3>Farmer Portal</h3>
+
+                <p>
+                    Farmers can list their agricultural waste,
+                    quantity, availability and location easily.
+                </p>
+
+                <a href="/farmer">Open Farmer Portal →</a>
+
+            </div>
+
+
+            <!-- INDUSTRY PORTAL -->
+            <div class="feature-card">
+
+                <div class="feature-icon">🏭</div>
+
+                <h3>Industry Portal</h3>
+
+                <p>
+                    Industries can submit their material requirements
+                    and discover agricultural residues available for reuse.
+                </p>
+
+                <a href="/industry">Open Industry Portal →</a>
+
+            </div>
+
+
+            <!-- AI RECOMMENDATIONS -->
+            <div class="feature-card">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Recommendations</h3>
+
+                <p>
+                    Explore suggested applications for agricultural
+                    waste based on its type and possible uses.
+                </p>
+
+                <a href="/recommendations">
+                    View Recommendations →
+                </a>
+
+            </div>
+
+
+            <!-- SMART MATCHING -->
+            <div class="feature-card">
+
+                <div class="feature-icon">🔗</div>
+
+                <h3>Smart Matching</h3>
+
+                <p>
+                    Discover potential connections between farmers
+                    and industries based on waste type, quantity
+                    and location.
+                </p>
+
+                <a href="/matching">Find Matches →</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="about">
+
+        <div class="section-heading">
+
+            <span>HOW IT WORKS</span>
+
+            <h2>Simple Steps. Sustainable Results.</h2>
+
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>1. List Waste</h3>
+                <p>
+                    Farmers submit the type, quantity and location
+                    of their available agricultural waste.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏭</div>
+                <h3>2. Add Demand</h3>
+                <p>
+                    Industries submit the agricultural materials
+                    they need and their required quantities.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>3. Get Suggestions</h3>
+                <p>
+                    The recommendation system suggests possible
+                    ways to utilize different crop residues.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♻️</div>
+                <h3>4. Find Matches</h3>
+                <p>
+                    The platform identifies potential farmer-industry
+                    connections for further discussion.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUSTAINABILITY SECTION -->
+    <section class="sustainability">
+
+        <div>
+
+            <span>OUR MISSION</span>
+
+            <h2>
+                Building A Circular Economy
+                Through Technology.
+            </h2>
+
+            <p>
+                Together, we can reduce agricultural waste,
+                support farmers, encourage resource reuse
+                and protect our environment.
+
+                Every agricultural residue can be an opportunity
+                to create something valuable.
+            </p>
+
+            <a href="/farmer" class="primary-btn">
+                Start With Farmer Portal →
+            </a>
+
+        </div>
+
+        <div class="sustainability-icon">
+            🌱
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACCESS SECTION -->
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <span>EXPLORE AGRICYCLE AI</span>
+
+            <h2>Choose Your Portal</h2>
+
+            <p>
+                Start exploring the platform's features.
+            </p>
+
+        </div>
+
+        <div class="hero-buttons" style="justify-content:center;">
+
+            <a href="/farmer" class="primary-btn">
+                🌾 Farmer Portal
+            </a>
+
+            <a href="/industry" class="primary-btn">
+                🏭 Industry Portal
+            </a>
+
+            <a href="/recommendations" class="primary-btn">
+                🤖 AI Recommendations
+            </a>
+
+            <a href="/matching" class="primary-btn">
+                🔗 Smart Matching
+            </a>
+
+            <a href="/dashboard" class="primary-btn">
+                📊 Admin Dashboard
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>🌱 AgriCycle AI</h2>
+
+        <p>
+            Turning Agricultural Waste Into Valuable Resources.
+        </p>
+
+        <p>
+            Connecting Farmers. Empowering Industries.
+            Supporting Sustainability.
+        </p>
+
+        <p class="copyright">
+            © 2026 AgriCycle AI. Building A Sustainable Future.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+```
